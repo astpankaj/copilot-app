@@ -1,5 +1,5 @@
 import React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookCard } from "./components/BookCard";
 import { BookFilters } from "./components/BookFilters";
 import { ReadingStats } from "./components/ReadingStats";
@@ -40,13 +40,31 @@ export function filterBooks(bookList: Book[], filters: BookFiltersState) {
 
 export default function App() {
   const [filters, setFilters] = useState<BookFiltersState>(defaultFilters);
+  const [isDark, setIsDark] = useState(
+    () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  }, [isDark]);
+
   const genres = useMemo(() => [...new Set(books.map((book) => book.genre))].sort(), []);
   const filteredBooks = useMemo(() => filterBooks(books, filters), [filters]);
 
   return (
     <main className="app-shell">
       <section className="hero">
-        <p className="eyebrow">GitHub Copilot app sample</p>
+        <div className="hero__top">
+          <p className="eyebrow">GitHub Copilot app sample</p>
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-pressed={isDark}
+            onClick={() => setIsDark((current) => !current)}
+          >
+            {isDark ? "☀️ Light mode" : "🌙 Dark mode"}
+          </button>
+        </div>
         <h1>Book Collection</h1>
         <p>
           Explore a small reading list used throughout the course to practice issues, pull
