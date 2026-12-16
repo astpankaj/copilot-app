@@ -10,12 +10,14 @@ export type ReadingStatus = "all" | "read" | "unread";
 
 export type BookFiltersState = {
   searchTerm: string;
+  authorTerm: string;
   selectedGenre: string;
   readingStatus: ReadingStatus;
 };
 
 const defaultFilters: BookFiltersState = {
   searchTerm: "",
+  authorTerm: "",
   selectedGenre: "all",
   readingStatus: "all"
 };
@@ -23,7 +25,12 @@ const defaultFilters: BookFiltersState = {
 export function filterBooks(bookList: Book[], filters: BookFiltersState) {
   const normalizedSearchTerm = filters.searchTerm.trim().toLowerCase();
 
+  const normalizedAuthorTerm = filters.authorTerm.trim().toLowerCase();
+
   return bookList.filter((book) => {
+    const matchesAuthor =
+      normalizedAuthorTerm.length === 0 ||
+      book.author.toLowerCase().includes(normalizedAuthorTerm);
     const matchesSearch =
       normalizedSearchTerm.length === 0 ||
       book.title.toLowerCase().includes(normalizedSearchTerm) ||
@@ -34,7 +41,7 @@ export function filterBooks(bookList: Book[], filters: BookFiltersState) {
       (filters.readingStatus === "read" && book.isRead) ||
       (filters.readingStatus === "unread" && !book.isRead);
 
-    return matchesSearch && matchesGenre && matchesStatus;
+    return matchesAuthor && matchesSearch && matchesGenre && matchesStatus;
   });
 }
 
@@ -59,8 +66,10 @@ export default function App() {
       <BookFilters
         genres={genres}
         searchTerm={filters.searchTerm}
+        authorTerm={filters.authorTerm}
         selectedGenre={filters.selectedGenre}
         readingStatus={filters.readingStatus}
+        onAuthorTermChange={(authorTerm) => setFilters((current) => ({ ...current, authorTerm }))}
         onSearchTermChange={(searchTerm) => setFilters((current) => ({ ...current, searchTerm }))}
         onGenreChange={(selectedGenre) => setFilters((current) => ({ ...current, selectedGenre }))}
         onReadingStatusChange={(readingStatus) =>

@@ -4,9 +4,11 @@ import type { ReadingStatus } from "../App";
 type BookFiltersProps = {
   genres: string[];
   searchTerm: string;
+  authorTerm: string;
   selectedGenre: string;
   readingStatus: ReadingStatus;
   onSearchTermChange: (value: string) => void;
+  onAuthorTermChange: (value: string) => void;
   onGenreChange: (value: string) => void;
   onReadingStatusChange: (value: ReadingStatus) => void;
 };
@@ -14,9 +16,11 @@ type BookFiltersProps = {
 export function BookFilters({
   genres,
   searchTerm,
+  authorTerm,
   selectedGenre,
   readingStatus,
   onSearchTermChange,
+  onAuthorTermChange,
   onGenreChange,
   onReadingStatusChange
 }: BookFiltersProps) {
@@ -29,6 +33,16 @@ export function BookFilters({
           value={searchTerm}
           placeholder="Search by title or author"
           onChange={(event) => onSearchTermChange(event.target.value)}
+        />
+      </label>
+
+      <label>
+        Author
+        <input
+          type="search"
+          value={authorTerm}
+          placeholder="Filter by author name"
+          onChange={(event) => onAuthorTermChange(event.target.value)}
         />
       </label>
 
