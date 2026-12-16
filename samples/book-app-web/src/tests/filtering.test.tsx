@@ -4,6 +4,7 @@ import { books } from "../data/books";
 
 const defaultFilters: BookFiltersState = {
   searchTerm: "",
+  authorTerm: "",
   selectedGenre: "all",
   readingStatus: "all"
 };
@@ -13,6 +14,15 @@ describe("filterBooks", () => {
     const results = filterBooks(books, {
       ...defaultFilters,
       searchTerm: "hobbit"
+    });
+
+    expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
+  });
+
+  it("filters by author name without depending on letter case", () => {
+    const results = filterBooks(books, {
+      ...defaultFilters,
+      authorTerm: "  TOLKIEN "
     });
 
     expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
